@@ -18,24 +18,32 @@ public class GlobalExceptionHandler {
 
     /**
      * 捕获业务异常
+     * 
      * @param ex
      * @return
      */
     @ExceptionHandler
-    public Result exceptionHandler(BaseException ex){
+    public Result exceptionHandler(BaseException ex) {
         log.error("异常信息：{}", ex.getMessage());
         return Result.error(ex.getMessage());
     }
+
     @ExceptionHandler
-    public Result exceptionHandler(SQLIntegrityConstraintViolationException ex){
-        if (ex.getMessage().contains("Duplicate entry")){
+    public Result exceptionHandler(SQLIntegrityConstraintViolationException ex) {
+        if (ex.getMessage().contains("Duplicate entry")) {
             String[] s = ex.getMessage().split(" ");
-            String msg = s[2]+ MessageConstant.ALREADY_EXISTS;
+            String msg = s[2] + MessageConstant.ALREADY_EXISTS;
             return Result.error(msg);
-        }else{
+        } else {
             return Result.error(MessageConstant.UNKNOWN_ERROR);
         }
 
+    }
+
+    @ExceptionHandler
+    public Result exceptionHandler(NullPointerException ex) {
+        log.error("异常信息：{}", ex.getMessage());
+        return Result.error(MessageConstant.UNKNOWN_ERROR);
     }
 
 }

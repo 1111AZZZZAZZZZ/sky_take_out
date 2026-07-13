@@ -31,8 +31,11 @@ public interface EmployeeMapper {
     void insert(Employee employee);
 
 
-    void update(Employee employee);
+//    void update(Employee employee);
 
     @Select("select * from employee where id = #{id}")
     Employee searchById(Long id);
+
+    @AutoFill(value = OperationType.UPDATE)
+    void update(Employee employee);
 }
