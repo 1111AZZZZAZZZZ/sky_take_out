@@ -4,6 +4,4 @@
 *.class
 *Test.java
 **/test/
-# 本地开发密钥配置
-application-local.yml
-*.local.yml
+sky-server/src/main/resources/application-dev.yml
